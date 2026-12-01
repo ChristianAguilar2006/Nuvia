@@ -3,12 +3,23 @@
     x:Class="NuviaApp.AppShell"
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-    xmlns:local="clr-namespace:NuviaApp"
-    Title="NuviaApp">
+    xmlns:pages="clr-namespace:NuviaApp.Pages"
+    Title="Nuvia"
+    FlyoutBehavior="Disabled">
 
-    <ShellContent
-        Title="Home"
-        ContentTemplate="{DataTemplate local:MainPage}"
-        Route="MainPage" />
+    <TabBar>
+        <ShellContent
+            Title="Cuenta"
+            ContentTemplate="{DataTemplate pages:CuentaPage}"
+            Route="cuenta" />
+        <ShellContent
+            Title="Catálogo"
+            ContentTemplate="{DataTemplate pages:CatalogoPage}"
+            Route="catalogo" />
+        <ShellContent
+            Title="Compras"
+            ContentTemplate="{DataTemplate pages:ComprasPage}"
+            Route="compras" />
+    </TabBar>
 
 </Shell>

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:NuviaApp.Models"
+             x:Class="NuviaApp.Pages.DetalleAlimentoPage"
+             Title="Alimento"
+             BackgroundColor="#F5F5F4">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="12">
+            <ActivityIndicator x:Name="Cargando" IsRunning="False" />
+            <Label x:Name="NombreLabel" FontSize="24" FontAttributes="Bold" />
+            <Label x:Name="CategoriaLabel" TextColor="{StaticResource Gray500}" />
+            <Label x:Name="CantidadLabel" />
+
+            <Label Text="Negocios que lo ofrecen" FontSize="20" FontAttributes="Bold" />
+            <Label x:Name="VacioLabel" IsVisible="False" TextColor="{StaticResource Gray500}" />
+
+            <VerticalStackLayout x:Name="OfertasLayout" Spacing="8" BindableLayout.ItemsSource="{Binding Ofertas}">
+                <BindableLayout.ItemTemplate>
+                    <DataTemplate x:DataType="models:OfertaItem">
+                        <Border Stroke="#E7E5E4" BackgroundColor="White" Padding="14">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="10" />
+                            </Border.StrokeShape>
+                            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                                <VerticalStackLayout Spacing="2">
+                                    <Label Text="{Binding NombreNegocio}" FontAttributes="Bold" />
+                                    <Label Text="{Binding Sector}" TextColor="{StaticResource Gray500}" />
+                                    <Label Text="{Binding PrecioTexto}" FontAttributes="Bold" />
+                                </VerticalStackLayout>
+                                <Button Grid.Column="1" Text="Comprar" Clicked="OnComprar" VerticalOptions="Center" />
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </BindableLayout.ItemTemplate>
+            </VerticalStackLayout>
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

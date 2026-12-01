@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="NuviaApp.Pages.LoginPage"
+             Title="Iniciar sesión"
+             BackgroundColor="White">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="24" Spacing="12" VerticalOptions="Center">
+            <Label Text="Nuvia" FontSize="32" FontAttributes="Bold" />
+            <Label Text="Inicia sesión con tu correo y contraseña." TextColor="{StaticResource Gray500}" />
+
+            <Label Text="Correo" />
+            <Entry x:Name="CorreoEntry" Keyboard="Email" Placeholder="correo@ejemplo.com" />
+
+            <Label Text="Contraseña" />
+            <Entry x:Name="ClaveEntry" IsPassword="True" />
+
+            <Label x:Name="ErrorLabel" TextColor="#991B1B" IsVisible="False" />
+
+            <Button x:Name="EntrarButton" Text="Entrar" Clicked="OnEntrar" />
+            <Button Text="Crear cuenta" Clicked="OnRegistrar" BackgroundColor="Transparent" TextColor="{StaticResource Primary}" />
+            <ActivityIndicator x:Name="Cargando" IsRunning="False" IsVisible="False" />
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="NuviaApp.Pages.CuentaPage"
+             Title="Cuenta"
+             BackgroundColor="#F5F5F4">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="14">
+            <Label Text="Tu cuenta" FontSize="24" FontAttributes="Bold" />
+            <ActivityIndicator x:Name="Cargando" IsRunning="False" />
+
+            <Border Stroke="#E7E5E4" BackgroundColor="White" Padding="16">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="12" />
+                </Border.StrokeShape>
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Nombre" TextColor="{StaticResource Gray500}" />
+                    <Label x:Name="NombreLabel" FontAttributes="Bold" />
+                    <Label Text="Correo" TextColor="{StaticResource Gray500}" />
+                    <Label x:Name="CorreoLabel" FontAttributes="Bold" />
+                    <Label Text="Presupuesto semanal" TextColor="{StaticResource Gray500}" />
+                    <Label x:Name="PresupuestoLabel" FontAttributes="Bold" />
+                    <Label Text="Tamaño del hogar" TextColor="{StaticResource Gray500}" />
+                    <Label x:Name="TamanoLabel" FontAttributes="Bold" />
+                    <Label Text="Restricciones" TextColor="{StaticResource Gray500}" />
+                    <Label x:Name="RestriccionesLabel" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Label Text="Hogar" FontSize="20" FontAttributes="Bold" />
+            <Label Text="Actualiza el presupuesto semanal, las restricciones y el tamaño." TextColor="{StaticResource Gray500}" />
+
+            <Label Text="Presupuesto semanal" />
+            <Entry x:Name="PresupuestoEntry" Keyboard="Numeric" />
+
+            <Label Text="Restricciones, una por línea" />
+            <Editor x:Name="RestriccionesEditor" HeightRequest="100" Placeholder="sin gluten" />
+
+            <Label Text="Tamaño del hogar" />
+            <Entry x:Name="TamanoEntry" Keyboard="Numeric" />
+
+            <Label x:Name="ErrorLabel" TextColor="#991B1B" IsVisible="False" />
+            <Button x:Name="GuardarButton" Text="Guardar hogar" Clicked="OnGuardar" />
+            <Button Text="Salir" Clicked="OnSalir" BackgroundColor="Transparent" TextColor="{StaticResource Gray600}" />
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

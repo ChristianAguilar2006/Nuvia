@@ -1,4 +1,5 @@
-﻿using Microsoft.Extensions.DependencyInjection;
+﻿using NuviaApp.Pages;
+using NuviaApp.Services;
 
 namespace NuviaApp
 {
@@ -11,7 +12,10 @@ namespace NuviaApp
 
         protected override Window CreateWindow(IActivationState? activationState)
         {
-            return new Window(new AppShell());
+            Page inicio = SesionNuvia.Activa
+                ? new AppShell()
+                : new NavigationPage(new LoginPage());
+            return new Window(inicio) { Title = "Nuvia" };
         }
     }
 }
